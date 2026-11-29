@@ -60,10 +60,6 @@ class Validators {
       return 'Password must be at least 8 characters';
     }
 
-    if (!RegExp(r'[A-Z]').hasMatch(value)) {
-      return 'Password must contain an uppercase letter';
-    }
-
     if (!RegExp(r'[a-z]').hasMatch(value)) {
       return 'Password must contain a lowercase letter';
     }

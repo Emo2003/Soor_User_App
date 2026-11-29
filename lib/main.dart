@@ -6,6 +6,7 @@ import 'package:soor_app/core/services/local_notification_services.dart';
 import 'package:soor_app/core/themes/color_manager.dart';
 import 'package:soor_app/firebase_options.dart';
 
+import 'core/config/get_config.dart';
 import 'core/routes/routes.dart';
 import 'core/services/one_signal_services.dart';
 import 'core/services/push_notification_services.dart';
@@ -14,6 +15,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await EasyLocalization.ensureInitialized();
+  configureDependencies();
 
   Future.wait([
     PushNotificationServices.init(),
