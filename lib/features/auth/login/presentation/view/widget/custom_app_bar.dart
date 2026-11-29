@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:soor_app/core/themes/style_manager.dart';
-
-import '../../../../core/const/dummy_data.dart';
-import '../../../../core/themes/color_manager.dart';
+import '../../../../../../core/const/dummy_data.dart';
+import '../../../../../../core/themes/color_manager.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({super.key});
