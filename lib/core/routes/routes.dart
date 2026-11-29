@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soor_app/features/auth/forget_password/forget_password_page.dart';
 import 'package:soor_app/features/auth/forget_password/password_changed_page.dart';
 import 'package:soor_app/features/auth/forget_password/reset_pass_page.dart';
 import 'package:soor_app/features/auth/forget_password/verify_user_page.dart';
-import 'package:soor_app/features/auth/login/login_page.dart';
-import 'package:soor_app/features/auth/register/signup_page.dart';
+import 'package:soor_app/features/auth/login/presentation/view/login_page.dart';
+import 'package:soor_app/features/auth/register/presentation/view/signup_page.dart';
 import 'package:soor_app/features/booking/booking_details.dart';
 import 'package:soor_app/features/chat/chat_page.dart';
 import 'package:soor_app/features/chat/call_page.dart';
@@ -23,6 +24,9 @@ import 'package:soor_app/features/profile/profile_page.dart';
 import 'package:soor_app/features/profile/widget/user_edit_page.dart';
 import 'package:soor_app/features/services/services_page.dart';
 
+import '../../features/auth/login/presentation/view_model/login_cubit.dart';
+import '../../features/auth/register/presentation/view_model/register_cubit.dart';
+import '../config/get_config.dart';
 import 'routes_name.dart';
 
 class AppRouter {
@@ -32,7 +36,10 @@ class AppRouter {
     routes: [
       GoRoute(
         path: RoutesName.login,
-        builder: (context, state) => const LoginPage(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => getIt<LoginCubit>(),
+          child: const LoginPage(),
+        ),
       ),
       GoRoute(
         path: RoutesName.profile,
@@ -52,7 +59,10 @@ class AppRouter {
       ),
       GoRoute(
         path: RoutesName.signUp,
-        builder: (context, state) => const SignupPage(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => getIt<RegisterCubit>(),
+          child: const SignupPage(),
+        ),
       ),
       GoRoute(
         path: RoutesName.notification,

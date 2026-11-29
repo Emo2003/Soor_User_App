@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soor_app/core/helper/validators.dart';
 
-import '../../../../core/themes/style_manager.dart';
-import '../../../../core/widgets/custom_text_field.dart';
+
+import '../../../../../../core/themes/style_manager.dart';
+import '../../../../../../core/widgets/custom_text_field.dart';
+
 
 class LoginFields extends StatelessWidget {
   final TextEditingController phoneController;
