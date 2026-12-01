@@ -2,9 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/helper/validators.dart';
-import '../../../../core/themes/style_manager.dart';
-import '../../../../core/widgets/custom_text_field.dart';
+import '../../../../../../core/helper/validators.dart';
+import '../../../../../../core/themes/style_manager.dart';
+import '../../../../../../core/widgets/custom_text_field.dart';
+
 
 class ForgetPassField extends StatelessWidget {
   final TextEditingController controller;

@@ -2,7 +2,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import '../../../../core/themes/style_manager.dart';
+import '../../../../../../core/themes/style_manager.dart';
 
 class OtpTimer extends StatefulWidget {
   final VoidCallback onResend;

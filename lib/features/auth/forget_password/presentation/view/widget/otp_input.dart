@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../../../core/themes/otp_theme.dart';
+import '../../../../../../core/themes/otp_theme.dart';
 
 class OtpInput extends StatelessWidget {
   final TextEditingController controller;
