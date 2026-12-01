@@ -13,6 +13,24 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:soor_app/core/network/network_services.dart' as _i539;
+import 'package:soor_app/features/auth/forget_password/data/data_source/forget_pass_data_source_imp.dart'
+    as _i805;
+import 'package:soor_app/features/auth/forget_password/data/data_source/forget_password_data_source.dart'
+    as _i51;
+import 'package:soor_app/features/auth/forget_password/data/repository/forget_pass_repo_imp.dart'
+    as _i186;
+import 'package:soor_app/features/auth/forget_password/domain/repository/forget_pass_repo.dart'
+    as _i901;
+import 'package:soor_app/features/auth/forget_password/domain/use_cases/forget_pass_use_case.dart'
+    as _i711;
+import 'package:soor_app/features/auth/forget_password/domain/use_cases/resend_verify_use_case.dart'
+    as _i758;
+import 'package:soor_app/features/auth/forget_password/domain/use_cases/resent_pass_use_case.dart'
+    as _i629;
+import 'package:soor_app/features/auth/forget_password/domain/use_cases/verify_code_use_case.dart'
+    as _i175;
+import 'package:soor_app/features/auth/forget_password/presentation/view_model/forget_password_cubit.dart'
+    as _i963;
 import 'package:soor_app/features/auth/login/data/data_source/login_data_source.dart'
     as _i625;
 import 'package:soor_app/features/auth/login/data/data_source/login_data_source_imp.dart'
@@ -46,6 +64,11 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i539.NetworkService>(() => _i539.NetworkService());
+    gh.factory<_i51.ForgetPasswordDataSource>(
+      () => _i805.ForgetPassDataSourceImp(
+        networkService: gh<_i539.NetworkService>(),
+      ),
+    );
     gh.factory<_i625.LoginDataSource>(
       () =>
           _i567.LoginDataSourceImp(networkService: gh<_i539.NetworkService>()),
@@ -53,6 +76,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i213.RegisterDataSource>(
       () => _i976.RegisterDataSourceImp(
         networkService: gh<_i539.NetworkService>(),
+      ),
+    );
+    gh.factory<_i901.ForgetPassRepo>(
+      () => _i186.ForgetPassRepoImp(
+        forgetPasswordDataSource: gh<_i51.ForgetPasswordDataSource>(),
       ),
     );
     gh.factory<_i866.RegisterRepo>(
@@ -66,6 +94,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i571.LoginUseCase>(
       () => _i571.LoginUseCase(loginRepo: gh<_i807.LoginRepo>()),
     );
+    gh.factory<_i711.ForgetPassUseCase>(
+      () => _i711.ForgetPassUseCase(forgetPassRepo: gh<_i901.ForgetPassRepo>()),
+    );
+    gh.factory<_i758.ResendVerifyUseCase>(
+      () =>
+          _i758.ResendVerifyUseCase(forgetPassRepo: gh<_i901.ForgetPassRepo>()),
+    );
+    gh.factory<_i629.ResentPassUseCase>(
+      () => _i629.ResentPassUseCase(forgetPassRepo: gh<_i901.ForgetPassRepo>()),
+    );
+    gh.factory<_i175.VerifyCodeUseCase>(
+      () => _i175.VerifyCodeUseCase(forgetPassRepo: gh<_i901.ForgetPassRepo>()),
+    );
     gh.factory<_i791.RegisterUseCase>(
       () => _i791.RegisterUseCase(registerRepo: gh<_i866.RegisterRepo>()),
     );
@@ -74,6 +115,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i712.LoginCubit>(
       () => _i712.LoginCubit(loginUseCase: gh<_i571.LoginUseCase>()),
+    );
+    gh.factory<_i963.ForgetPasswordCubit>(
+      () => _i963.ForgetPasswordCubit(
+        verifyCodeUseCase: gh<_i175.VerifyCodeUseCase>(),
+        resentPassUseCase: gh<_i629.ResentPassUseCase>(),
+        resendVerifyUseCase: gh<_i758.ResendVerifyUseCase>(),
+        forgetPassUseCase: gh<_i711.ForgetPassUseCase>(),
+      ),
     );
     return this;
   }

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/themes/style_manager.dart';
+import '../../../../../../core/themes/style_manager.dart';
 
 class OtpHeader extends StatelessWidget {
   const OtpHeader({super.key});
