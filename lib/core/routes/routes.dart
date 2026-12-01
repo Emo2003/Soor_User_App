@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soor_app/features/auth/forget_password/forget_password_page.dart';
-import 'package:soor_app/features/auth/forget_password/password_changed_page.dart';
-import 'package:soor_app/features/auth/forget_password/reset_pass_page.dart';
-import 'package:soor_app/features/auth/forget_password/verify_user_page.dart';
+import 'package:soor_app/features/auth/forget_password/presentation/view/forget_password_page.dart';
+import 'package:soor_app/features/auth/forget_password/presentation/view/password_changed_page.dart';
+import 'package:soor_app/features/auth/forget_password/presentation/view/verify_user_page.dart';
 import 'package:soor_app/features/auth/login/presentation/view/login_page.dart';
 import 'package:soor_app/features/auth/register/presentation/view/signup_page.dart';
 import 'package:soor_app/features/booking/booking_details.dart';
@@ -24,6 +23,8 @@ import 'package:soor_app/features/profile/profile_page.dart';
 import 'package:soor_app/features/profile/widget/user_edit_page.dart';
 import 'package:soor_app/features/services/services_page.dart';
 
+import '../../features/auth/forget_password/presentation/view/reset_pass_page.dart';
+import '../../features/auth/forget_password/presentation/view_model/forget_password_cubit.dart';
 import '../../features/auth/login/presentation/view_model/login_cubit.dart';
 import '../../features/auth/register/presentation/view_model/register_cubit.dart';
 import '../config/get_config.dart';
@@ -119,7 +120,10 @@ class AppRouter {
       ),
       GoRoute(
         path: RoutesName.forgetPassword,
-        builder: (context, state) => const ForgetPasswordPage(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => getIt<ForgetPasswordCubit>(),
+          child: const ForgetPasswordPage(),
+        ),
       ),
 
       GoRoute(
