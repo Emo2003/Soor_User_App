@@ -26,6 +26,7 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,13 +81,14 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           30.verticalSpace,
                           GestureDetector(
-                            onTap: () {
-                              context.push(RoutesName.forgetPassword);
-                            },
-                            child: Text(
-                              "Forget Password?".tr(),
-                              style: StyleManager.yellowText,
-                            ),
+                              onTap: () {
+                                context.push(RoutesName.forgetPassword);
+                              },
+                              child: Text(
+                                "Forget Password?".tr(),
+                                style: StyleManager.yellowText,
+                              ),
+
                           ),
                           20.verticalSpace,
                           CustomBtn(

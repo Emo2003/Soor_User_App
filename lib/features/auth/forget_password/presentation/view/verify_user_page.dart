@@ -9,11 +9,11 @@ import 'package:soor_app/core/themes/style_manager.dart';
 import 'package:soor_app/core/widgets/custom_auth_row.dart';
 import 'package:soor_app/core/widgets/custom_second_btn.dart';
 
-import 'controller/otp_field_controller.dart';
-import 'widget/custom_app_bar.dart';
-import 'widget/otp_header.dart';
-import 'widget/otp_input.dart';
-import 'widget/otp_timer.dart';
+import '../../controller/otp_field_controller.dart';
+import '../../presentation/view/widget/custom_app_bar.dart';
+import '../../presentation/view/widget/otp_header.dart';
+import '../../presentation/view/widget/otp_input.dart';
+import '../../presentation/view/widget/otp_timer.dart';
 
 class VerifyUserPage extends StatefulWidget {
   const VerifyUserPage({super.key});

@@ -28,7 +28,9 @@ class Validators {
           (match) => '٠١٢٣٤٥٦٧٨٩'.indexOf(match[0]!).toString(),
         );
 
-    final mobileRegex = RegExp(r'^(05\d{8}|\+9665\d{8}|\+96600000000)$');
+    final mobileRegex = RegExp(
+      r'^(01[0125]\d{8}|05\d{8}|\+9665\d{8}|\+201[0125]\d{8})$',
+    );
 
     if (!mobileRegex.hasMatch(mobile)) {
       return 'Enter a valid mobile number'.tr();
@@ -42,7 +44,7 @@ class Validators {
       return 'Email is required';
     }
 
-    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+    final emailRegex = RegExp(r'^[\w-]+@([\w-]+\.)+[\w-]{2,4}$');
 
     if (!emailRegex.hasMatch(value.trim())) {
       return 'Enter a valid email address';

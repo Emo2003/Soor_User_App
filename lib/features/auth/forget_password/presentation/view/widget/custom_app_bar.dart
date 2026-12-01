@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:soor_app/core/widgets/custom_leading.dart';
 
-import '../../../../core/themes/color_manager.dart';
+import '../../../../../../core/themes/color_manager.dart';
+
 
 class CustomForgetAppBar extends StatelessWidget {
   final Function() onPressed;

@@ -2,4 +2,8 @@ class Constant {
   static final String baseUrl = 'https://soor.sys-web.net/api/v1';
   static final String loginPath = '/auth/login';
   static final String registerPath = '/auth/register';
+  static final String forgetPassPath = '/auth/forget-password';
+  static final String resendCode = '/auth/resend-verification-code';
+  static final String resetPass = '/auth/reset-password';
+  static final String verifyCode = '/auth/verify-code';
 }
