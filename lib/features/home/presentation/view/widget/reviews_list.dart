@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:soor_app/features/home/widget/review_container.dart';
+import 'package:soor_app/features/home/presentation/view/widget/review_container.dart';
 
-import '../../../core/const/dummy_data.dart';
+import '../../../../../core/const/dummy_data.dart';
+
 
 class ReviewsList extends StatelessWidget {
   const ReviewsList({super.key});

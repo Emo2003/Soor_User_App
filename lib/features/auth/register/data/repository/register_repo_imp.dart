@@ -6,6 +6,8 @@ import 'package:soor_app/features/auth/login/domain/entities/auth_entity.dart';
 import 'package:soor_app/features/auth/register/data/data_source/register_data_source.dart';
 import 'package:soor_app/features/auth/register/domain/repository/register_repo.dart';
 
+import '../../../../../core/services/storage_services.dart';
+
 @Injectable(as: RegisterRepo)
 class RegisterRepoImp implements RegisterRepo {
   RegisterDataSource registerDataSource;
@@ -34,6 +36,9 @@ class RegisterRepoImp implements RegisterRepo {
         userType: userType,
         termAccepted: termAccepted,
       );
+      if (result.data?.token != null) {
+        await StorageService.saveToken(result.data!.token!);
+      }
       return Right(result);
     } on DioException catch (e) {
       return Left(ServerFailure.fromDioError(e));

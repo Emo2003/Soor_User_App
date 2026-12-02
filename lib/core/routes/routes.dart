@@ -10,7 +10,8 @@ import 'package:soor_app/features/booking/booking_details.dart';
 import 'package:soor_app/features/chat/chat_page.dart';
 import 'package:soor_app/features/chat/call_page.dart';
 import 'package:soor_app/features/chat/chats_page.dart';
-import 'package:soor_app/features/home/home_page.dart';
+import 'package:soor_app/features/home/presentation/view/home_page.dart';
+import 'package:soor_app/features/home/presentation/view_model/home_cubit.dart';
 import 'package:soor_app/features/layout/layout_page.dart';
 import 'package:soor_app/features/location/choose_location_page.dart';
 import 'package:soor_app/features/confirm_location/confirm_location_page.dart';
@@ -80,7 +81,10 @@ class AppRouter {
 
       GoRoute(
         path: RoutesName.layout,
-        builder: (context, state) => const LayoutPage(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => getIt<HomeCubit>(),
+          child: const LayoutPage(),
+        ),
       ),
 
       GoRoute(

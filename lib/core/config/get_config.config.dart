@@ -55,6 +55,20 @@ import 'package:soor_app/features/auth/register/domain/use_cases/register_use_ca
     as _i791;
 import 'package:soor_app/features/auth/register/presentation/view_model/register_cubit.dart'
     as _i514;
+import 'package:soor_app/features/home/data/data_source/home_data_source.dart'
+    as _i212;
+import 'package:soor_app/features/home/data/data_source/home_data_source_imp.dart'
+    as _i907;
+import 'package:soor_app/features/home/data/repository/home_repo_imp.dart'
+    as _i408;
+import 'package:soor_app/features/home/domain/repository/home_repo.dart'
+    as _i472;
+import 'package:soor_app/features/home/domain/use_cases/services_use_case.dart'
+    as _i87;
+import 'package:soor_app/features/home/domain/use_cases/slides_use_case.dart'
+    as _i677;
+import 'package:soor_app/features/home/presentation/view_model/home_cubit.dart'
+    as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -73,9 +87,27 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i567.LoginDataSourceImp(networkService: gh<_i539.NetworkService>()),
     );
+    gh.factory<_i212.HomeDataSource>(
+      () => _i907.HomeDataSourceImp(networkService: gh<_i539.NetworkService>()),
+    );
     gh.factory<_i213.RegisterDataSource>(
       () => _i976.RegisterDataSourceImp(
         networkService: gh<_i539.NetworkService>(),
+      ),
+    );
+    gh.factory<_i472.HomeRepo>(
+      () => _i408.HomeRepoImp(homeDataSource: gh<_i212.HomeDataSource>()),
+    );
+    gh.factory<_i87.ServicesUseCase>(
+      () => _i87.ServicesUseCase(homeRepo: gh<_i472.HomeRepo>()),
+    );
+    gh.factory<_i677.SlidesUseCase>(
+      () => _i677.SlidesUseCase(homeRepo: gh<_i472.HomeRepo>()),
+    );
+    gh.factory<_i460.HomeCubit>(
+      () => _i460.HomeCubit(
+        gh<_i87.ServicesUseCase>(),
+        gh<_i677.SlidesUseCase>(),
       ),
     );
     gh.factory<_i901.ForgetPassRepo>(
