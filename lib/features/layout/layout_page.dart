@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:soor_app/core/themes/style_manager.dart';
 import 'package:soor_app/features/booking/booking_page.dart';
-import 'package:soor_app/features/home/home_page.dart';
+import 'package:soor_app/features/home/presentation/view/home_page.dart';
 import 'package:soor_app/features/profile/profile_page.dart';
 import 'package:soor_app/features/services/services_page.dart';
 
