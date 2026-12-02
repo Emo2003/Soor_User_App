@@ -9,7 +9,7 @@ import 'package:soor_app/features/booking/widget/payment_method_container.dart';
 import 'package:soor_app/features/booking/widget/payment_summary_container.dart';
 import 'package:soor_app/features/booking/widget/rating_container.dart';
 
-import '../home/widget/extra_time_container.dart';
+import '../home/presentation/view/widget/extra_time_container.dart';
 
 class BookingDetails extends StatefulWidget {
   const BookingDetails({super.key});

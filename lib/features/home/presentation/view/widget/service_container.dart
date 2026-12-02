@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../core/themes/style_manager.dart';
+import '../../../../../core/themes/style_manager.dart';
+
 
 class ServiceContainer extends StatelessWidget {
   final String title;
