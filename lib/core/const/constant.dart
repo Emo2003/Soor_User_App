@@ -6,4 +6,6 @@ class Constant {
   static final String resendCode = '/auth/resend-verification-code';
   static final String resetPass = '/auth/reset-password';
   static final String verifyCode = '/auth/verify-code';
+  static final String homeServices = '/services';
+  static final String homeSlides = '/sliders';
 }

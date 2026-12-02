@@ -6,6 +6,8 @@ import 'package:soor_app/features/auth/login/data/data_source/login_data_source.
 import 'package:soor_app/features/auth/login/domain/entities/auth_entity.dart';
 import 'package:soor_app/features/auth/login/domain/repository/login_repo.dart';
 
+import '../../../../../core/services/storage_services.dart';
+
 @Injectable(as: LoginRepo)
 class LoginRepoImp implements LoginRepo {
   final LoginDataSource loginDataSource;
@@ -24,7 +26,9 @@ class LoginRepoImp implements LoginRepo {
         password: password,
         oneSignalId: oneSignalId,
       );
-
+      if (loginModel.data?.token != null) {
+        await StorageService.saveToken(loginModel.data!.token!);
+      }
       return Right(loginModel);
     } on DioException catch (e) {
       return Left(ServerFailure.fromDioError(e));

@@ -1,28 +1,36 @@
+
 import 'package:dio/dio.dart';
+
+import '../services/storage_services.dart';
 
 class AuthInterceptor extends Interceptor {
   @override
   void onRequest(
       RequestOptions options,
       RequestInterceptorHandler handler,
-      ) {
-    handler.next(options);
-  }
+      ) async {
+    try {
+      final token = await StorageService.getToken();
 
-  @override
-  void onError(
-      DioException err,
-      ErrorInterceptorHandler handler,
-      ) {
-    if (err.response?.statusCode == 401) {
-      // Token expired or unauthorized
-      // Handle session expiration here
+      if (token != null && token.isNotEmpty) {
+        options.headers['token'] = token;
+
+        if (options.method.toUpperCase() == 'GET') {
+          options.headers.addAll({
+            'Authorization': 'Bearer $token',
+            'Cache-Control': 'no-cache',
+          });
+        }
+      }
+
+      handler.next(options);
+    } catch (e) {
+      handler.reject(
+        DioException(
+          requestOptions: options,
+          error: e,
+        ),
+      );
     }
-
-    if (err.response?.statusCode == 403) {
-      // Access forbidden
-    }
-
-    handler.next(err);
   }
 }
