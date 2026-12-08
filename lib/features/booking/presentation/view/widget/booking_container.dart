@@ -1,14 +1,16 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soor_app/core/themes/style_manager.dart';
 
-import '../../../core/themes/color_manager.dart';
+import '../../../../../core/themes/color_manager.dart';
+
+import 'package:soor_app/features/orders/domain/entities/booking_entity.dart';
 
 class BookingContainer extends StatelessWidget {
   final Function() onTap;
+  final BookingEntity? bookingData;
 
-  const BookingContainer({super.key, required this.onTap});
+  const BookingContainer({super.key, required this.onTap, this.bookingData});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,7 @@ class BookingContainer extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "#123456",
+                    "#${bookingData?.bookingNumber ?? ''}",
                     style: StyleManager.whiteText.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -44,7 +46,10 @@ class BookingContainer extends StatelessWidget {
                     color: ColorManager.darkBlue,
                     borderRadius: BorderRadius.circular(40.r),
                   ),
-                  child: Text("Finished".tr(), style: StyleManager.whiteText),
+                  child: Text(
+                    bookingData?.status ?? '',
+                    style: StyleManager.whiteText,
+                  ),
                 ),
               ],
             ),
@@ -53,14 +58,14 @@ class BookingContainer extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "1600 Riyal".tr(),
+                    bookingData?.totalPrice?.toString() ?? '',
                     style: StyleManager.yellowText.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
                 Text(
-                  "Today 8:00 PM – 11:00 PM".tr(),
+                  "${bookingData?.startDate ?? ''}-${bookingData?.endDate ?? ''}",
                   style: StyleManager.hintText.copyWith(fontSize: 14.sp),
                 ),
               ],

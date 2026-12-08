@@ -11,4 +11,6 @@ class Constant {
   static final String profileData = '/auth/profile';
   static final String profileUpdate = '/auth/update-profile';
   static final String booking = '/bookings';
+  static final String addRating = '/rate-guard';
+  static final String getRating = '/rating-criteria';
 }

@@ -9,7 +9,8 @@ class RoutesName {
 
   static const String home = '/home';
   static const String services = '/services';
-  static const String bookingDetails = '/bookingDetails';
+  static const String bookingDetails = '/booking/bookingDetails';
+  static const String booking= '/booking';
   static const String profile = '/profile';
   static const String account = '/account';
 
