@@ -48,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
               message:
                   "Login successful, welcome back! ${state.userEntity.userName}",
             );
-            context.go(RoutesName.layout);
+            context.go(RoutesName.home);
           }
         },
         builder: (context, state) {

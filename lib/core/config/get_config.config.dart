@@ -69,6 +69,20 @@ import 'package:soor_app/features/home/domain/use_cases/slides_use_case.dart'
     as _i677;
 import 'package:soor_app/features/home/presentation/view_model/home_cubit.dart'
     as _i460;
+import 'package:soor_app/features/profile/data/data_source/profile_data_source.dart'
+    as _i214;
+import 'package:soor_app/features/profile/data/data_source/profile_data_source_imp.dart'
+    as _i789;
+import 'package:soor_app/features/profile/data/repository/profile_repo_imp.dart'
+    as _i313;
+import 'package:soor_app/features/profile/domain/repository/profile_repo.dart'
+    as _i564;
+import 'package:soor_app/features/profile/domain/use_cases/profile_data_use_case.dart'
+    as _i883;
+import 'package:soor_app/features/profile/domain/use_cases/profile_update_use_case.dart'
+    as _i435;
+import 'package:soor_app/features/profile/presentation/view_model/profile_cubit.dart'
+    as _i121;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -98,6 +112,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i472.HomeRepo>(
       () => _i408.HomeRepoImp(homeDataSource: gh<_i212.HomeDataSource>()),
     );
+    gh.factory<_i214.ProfileDataSource>(
+      () => _i789.ProfileDataSourceImp(gh<_i539.NetworkService>()),
+    );
     gh.factory<_i87.ServicesUseCase>(
       () => _i87.ServicesUseCase(homeRepo: gh<_i472.HomeRepo>()),
     );
@@ -114,6 +131,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i186.ForgetPassRepoImp(
         forgetPasswordDataSource: gh<_i51.ForgetPasswordDataSource>(),
       ),
+    );
+    gh.factory<_i564.ProfileRepo>(
+      () => _i313.ProfileRepoImp(gh<_i214.ProfileDataSource>()),
     );
     gh.factory<_i866.RegisterRepo>(
       () => _i100.RegisterRepoImp(
@@ -145,6 +165,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i514.RegisterCubit>(
       () => _i514.RegisterCubit(registerRepo: gh<_i866.RegisterRepo>()),
     );
+    gh.factory<_i883.ProfileDataUseCase>(
+      () => _i883.ProfileDataUseCase(profileRepo: gh<_i564.ProfileRepo>()),
+    );
+    gh.factory<_i435.ProfileUpdateUseCase>(
+      () => _i435.ProfileUpdateUseCase(profileRepo: gh<_i564.ProfileRepo>()),
+    );
     gh.factory<_i712.LoginCubit>(
       () => _i712.LoginCubit(loginUseCase: gh<_i571.LoginUseCase>()),
     );
@@ -154,6 +180,12 @@ extension GetItInjectableX on _i174.GetIt {
         resentPassUseCase: gh<_i629.ResentPassUseCase>(),
         resendVerifyUseCase: gh<_i758.ResendVerifyUseCase>(),
         forgetPassUseCase: gh<_i711.ForgetPassUseCase>(),
+      ),
+    );
+    gh.factory<_i121.ProfileCubit>(
+      () => _i121.ProfileCubit(
+        profileUpdateUseCase: gh<_i435.ProfileUpdateUseCase>(),
+        profileDataUseCase: gh<_i883.ProfileDataUseCase>(),
       ),
     );
     return this;

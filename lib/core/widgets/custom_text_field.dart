@@ -9,15 +9,17 @@ class CustomTextField extends StatefulWidget {
   final bool isObscured;
   final String? Function(String?)? validator;
   final TextEditingController? controller;
-  final  bool isEditable;
+  final bool isEditable;
+  final VoidCallback? onEditComplete;
 
- const  CustomTextField({
+  const CustomTextField({
     super.key,
     required this.hintText,
     this.isObscured = false,
     required this.validator,
     required this.controller,
     this.isEditable = false,
+    this.onEditComplete,
   });
 
   @override
@@ -26,6 +28,7 @@ class CustomTextField extends StatefulWidget {
 
 class _CustomTextFieldState extends State<CustomTextField> {
   late bool isPasswordHidden;
+  bool isEditing = false;
 
   @override
   void initState() {
@@ -33,9 +36,24 @@ class _CustomTextFieldState extends State<CustomTextField> {
     isPasswordHidden = widget.isObscured;
   }
 
+  void toggleEditing() {
+    if (isEditing) {
+      widget.onEditComplete?.call();
+    }
+
+    setState(() {
+      isEditing = !isEditing;
+    });
+
+    if (!isEditing) {
+      FocusScope.of(context).unfocus();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      readOnly: widget.isEditable && !isEditing,
       controller: widget.controller,
       validator: widget.validator,
       cursorColor: ColorManager.white,
@@ -59,8 +77,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
               )
             : widget.isEditable
             ? IconButton(
-                icon: Icon(Icons.edit, color: ColorManager.gray),
-                onPressed: () {},
+                icon: Icon(
+                  isEditing ? Icons.check : Icons.edit,
+                  color: ColorManager.gray,
+                ),
+                onPressed: toggleEditing,
               )
             : null,
         hintText: widget.hintText,
