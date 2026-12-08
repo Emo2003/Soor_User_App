@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:soor_app/features/booking/widget/body_add_container.dart';
 
+import 'body_add_container.dart';
 import 'header_add_container.dart';
 
 class AddingExtraTimeContainer extends StatefulWidget {

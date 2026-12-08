@@ -5,8 +5,9 @@ import 'package:soor_app/core/const/assets_manager.dart';
 import 'package:soor_app/core/routes/routes_name.dart';
 import 'package:soor_app/core/widgets/custom_leading.dart';
 
-import '../../../core/themes/color_manager.dart';
-import '../../../core/themes/style_manager.dart';
+import '../../../../../core/themes/color_manager.dart';
+import '../../../../../core/themes/style_manager.dart';
+
 
 class BookingDetailsAppBar extends StatelessWidget {
   const BookingDetailsAppBar({super.key});

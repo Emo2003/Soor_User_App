@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soor_app/core/const/assets_manager.dart';
 import 'package:soor_app/core/themes/style_manager.dart';
 
-import '../../../core/themes/color_manager.dart';
+import '../../../../../core/themes/color_manager.dart';
 
 class OrderLive extends StatelessWidget {
   const OrderLive({super.key});

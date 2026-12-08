@@ -14,7 +14,9 @@ import 'package:soor_app/features/auth/login/presentation/view_model/login_cubit
 import 'package:soor_app/features/auth/register/presentation/view/signup_page.dart';
 import 'package:soor_app/features/auth/register/presentation/view_model/register_cubit.dart';
 
-import 'package:soor_app/features/booking/booking_details.dart';
+import 'package:soor_app/features/booking/presentation/view/booking_details.dart';
+import 'package:soor_app/features/booking/presentation/view/booking_page.dart';
+import 'package:soor_app/features/booking/presentation/view_model/booking_cubit.dart';
 
 import 'package:soor_app/features/chat/call_page.dart';
 import 'package:soor_app/features/chat/chat_page.dart';
@@ -148,7 +150,7 @@ class AppRouter {
                   create: (_) => getIt<ServicesCubit>()..getAllServices(),
                   child: const ServicesPage(),
                 ),
-                 routes: [
+                routes: [
                   GoRoute(
                     path: 'orderDetails',
                     builder: (context, state) => const OrderDetailsPage(),
@@ -157,15 +159,15 @@ class AppRouter {
                     path: 'orderReview',
                     builder: (context, state) => const OrderReviewPage(),
                   ),
-                   GoRoute(
-                     path: 'location',
-                     builder: (context, state) => const ChooseLocationPage(),
-                   ),
+                  GoRoute(
+                    path: 'location',
+                    builder: (context, state) => const ChooseLocationPage(),
+                  ),
 
-                   GoRoute(
-                     path: 'confirmLocation',
-                     builder: (context, state) => const ConfirmLocationPage(),
-                   ),
+                  GoRoute(
+                    path: 'confirmLocation',
+                    builder: (context, state) => const ConfirmLocationPage(),
+                  ),
                 ],
               ),
             ],
@@ -174,8 +176,17 @@ class AppRouter {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: RoutesName.bookingDetails,
-                builder: (context, state) => const BookingDetails(),
+                path: RoutesName.booking,
+                builder: (context, state) => BlocProvider(
+                  create: (_) => getIt<BookingCubit>()..getBookingDetails(),
+                  child: const BookingPage(),
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'bookingDetails',
+                    builder: (context, state) => const BookingDetails(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -235,8 +246,6 @@ class AppRouter {
         path: RoutesName.orderSuccess,
         builder: (context, state) => const SuccessOrderPage(),
       ),
-
-
     ],
 
     errorBuilder: (context, state) {
