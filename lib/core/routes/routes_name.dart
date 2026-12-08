@@ -1,4 +1,3 @@
-
 class RoutesName {
   static const String login = '/login';
   static const String signUp = '/signUp';
@@ -14,15 +13,15 @@ class RoutesName {
   static const String profile = '/profile';
   static const String account = '/account';
 
-  static const String location = '/location';
-  static const String confirmLocation = '/confirmLocation';
+  static const String location = '/services/location';
+  static const String confirmLocation = '/services/confirmLocation';
 
   static const String chats = '/chats';
   static const String chat = '/chat';
   static const String call = '/call';
 
-  static const String orderDetails = '/orderDetails';
-  static const String orderReview = '/orderReview';
+  static const String orderDetails = '/services/orderDetails';
+  static const String orderReview = '/services/orderReview';
   static const String orderSuccess = '/orderSuccess';
 
   static const String policy = '/policy';
