@@ -2,9 +2,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:soor_app/features/profile/widget/policy_text.dart';
+import 'package:soor_app/features/profile/presentation/view/widget/policy_text.dart';
 
-import '../confirm_location/widget/custom_app_bar.dart';
+import '../../../confirm_location/widget/custom_app_bar.dart';
 
 class PolicyPage extends StatelessWidget {
   const PolicyPage({super.key});

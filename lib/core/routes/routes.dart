@@ -1,100 +1,228 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:soor_app/features/auth/forget_password/presentation/view/forget_password_page.dart';
 import 'package:soor_app/features/auth/forget_password/presentation/view/password_changed_page.dart';
 import 'package:soor_app/features/auth/forget_password/presentation/view/verify_user_page.dart';
+import 'package:soor_app/features/auth/forget_password/presentation/view/reset_pass_page.dart';
+import 'package:soor_app/features/auth/forget_password/presentation/view_model/forget_password_cubit.dart';
+
 import 'package:soor_app/features/auth/login/presentation/view/login_page.dart';
+import 'package:soor_app/features/auth/login/presentation/view_model/login_cubit.dart';
+
 import 'package:soor_app/features/auth/register/presentation/view/signup_page.dart';
+import 'package:soor_app/features/auth/register/presentation/view_model/register_cubit.dart';
+
 import 'package:soor_app/features/booking/booking_details.dart';
-import 'package:soor_app/features/chat/chat_page.dart';
+
 import 'package:soor_app/features/chat/call_page.dart';
+import 'package:soor_app/features/chat/chat_page.dart';
 import 'package:soor_app/features/chat/chats_page.dart';
+
 import 'package:soor_app/features/home/presentation/view/home_page.dart';
 import 'package:soor_app/features/home/presentation/view_model/home_cubit.dart';
+
 import 'package:soor_app/features/layout/layout_page.dart';
+
 import 'package:soor_app/features/location/choose_location_page.dart';
 import 'package:soor_app/features/confirm_location/confirm_location_page.dart';
+
 import 'package:soor_app/features/notifications/notification_page.dart';
+
 import 'package:soor_app/features/orders/order_details_page.dart';
 import 'package:soor_app/features/orders/order_review_page.dart';
 import 'package:soor_app/features/orders/widget/success_order_page.dart';
-import 'package:soor_app/features/profile/policy_page.dart';
-import 'package:soor_app/features/profile/profile_page.dart';
-import 'package:soor_app/features/profile/widget/user_edit_page.dart';
+
+import 'package:soor_app/features/profile/presentation/view/policy_page.dart';
+import 'package:soor_app/features/profile/presentation/view/profile_page.dart';
+import 'package:soor_app/features/profile/presentation/view/user_edit_page.dart';
+import 'package:soor_app/features/profile/presentation/view_model/profile_cubit.dart';
+
 import 'package:soor_app/features/services/services_page.dart';
 
-import '../../features/auth/forget_password/presentation/view/reset_pass_page.dart';
-import '../../features/auth/forget_password/presentation/view_model/forget_password_cubit.dart';
-import '../../features/auth/login/presentation/view_model/login_cubit.dart';
-import '../../features/auth/register/presentation/view_model/register_cubit.dart';
 import '../config/get_config.dart';
+import '../services/storage_services.dart';
 import 'routes_name.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: RoutesName.login,
 
+    redirect: (context, state) async {
+      final token = await StorageService.getToken();
+      final isLoggedIn = token?.isNotEmpty ?? false;
+
+      final publicRoutes = {
+        RoutesName.login,
+        RoutesName.signUp,
+        RoutesName.forgetPassword,
+        RoutesName.verifyUser,
+        RoutesName.resetPassword,
+        RoutesName.passwordChanged,
+      };
+
+      final isPublicRoute = publicRoutes.contains(state.uri.path);
+
+      if (isLoggedIn && isPublicRoute) {
+        return RoutesName.home;
+      }
+
+      if (!isLoggedIn && !isPublicRoute) {
+        return RoutesName.login;
+      }
+
+      return null;
+    },
+
     routes: [
       GoRoute(
         path: RoutesName.login,
         builder: (context, state) => BlocProvider(
-          create: (context) => getIt<LoginCubit>(),
+          create: (_) => getIt<LoginCubit>(),
           child: const LoginPage(),
         ),
       ),
+
       GoRoute(
-        path: RoutesName.profile,
-        builder: (context, state) => const ProfilePage(),
+        path: RoutesName.signUp,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<RegisterCubit>(),
+          child: const SignupPage(),
+        ),
       ),
+
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider(
+            create: (_) => getIt<ForgetPasswordCubit>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: RoutesName.forgetPassword,
+            builder: (context, state) => const ForgetPasswordPage(),
+          ),
+          GoRoute(
+            path: RoutesName.verifyUser,
+            builder: (context, state) => const VerifyUserPage(),
+          ),
+          GoRoute(
+            path: RoutesName.resetPassword,
+            builder: (context, state) => const ResetPassPage(),
+          ),
+          GoRoute(
+            path: RoutesName.passwordChanged,
+            builder: (context, state) => const PasswordChangedPage(),
+          ),
+        ],
+      ),
+
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return LayoutPage(
+            navigationShell: navigationShell,
+          );
+        },
+
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RoutesName.home,
+                builder: (context, state) => BlocProvider(
+                  create: (_) => getIt<HomeCubit>()..getHomeSlides(),
+                  child: const HomePage(),
+                ),
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RoutesName.services,
+                builder: (context, state) => const ServicesPage(),
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RoutesName.bookingDetails,
+                builder: (context, state) => const BookingDetails(),
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              ShellRoute(
+                builder: (context, state, child) {
+                  return BlocProvider(
+                    create: (_) => getIt<ProfileCubit>()
+                      ..getProfileData(),
+                    child: child,
+                  );
+                },
+                routes: [
+                  GoRoute(
+                    path: RoutesName.profile,
+                    builder: (context, state) => const ProfilePage(),
+                  ),
+
+                  GoRoute(
+                    path: RoutesName.account,
+                    builder: (context, state) => const UserEditPage(),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+
       GoRoute(
         path: RoutesName.chats,
         builder: (context, state) => const ChatsPage(),
       ),
+
       GoRoute(
-        path: RoutesName.account,
-        builder: (context, state) => const UserEditPage(),
+        path: RoutesName.chat,
+        builder: (context, state) => const ChatPage(),
       ),
+
+      GoRoute(
+        path: RoutesName.call,
+        builder: (context, state) => const CallPage(),
+      ),
+
       GoRoute(
         path: RoutesName.policy,
         builder: (context, state) => const PolicyPage(),
       ),
-      GoRoute(
-        path: RoutesName.signUp,
-        builder: (context, state) => BlocProvider(
-          create: (context) => getIt<RegisterCubit>(),
-          child: const SignupPage(),
-        ),
-      ),
+
       GoRoute(
         path: RoutesName.notification,
         builder: (context, state) => const NotificationPage(),
       ),
+
       GoRoute(
         path: RoutesName.orderSuccess,
         builder: (context, state) => const SuccessOrderPage(),
       ),
+
       GoRoute(
         path: RoutesName.orderReview,
         builder: (context, state) => const OrderReviewPage(),
       ),
 
       GoRoute(
-        path: RoutesName.layout,
-        builder: (context, state) => BlocProvider(
-          create: (context) => getIt<HomeCubit>(),
-          child: const LayoutPage(),
-        ),
-      ),
-
-      GoRoute(
-        path: RoutesName.home,
-        builder: (context, state) => const HomePage(),
-      ),
-
-      GoRoute(
-        path: RoutesName.services,
-        builder: (context, state) => const ServicesPage(),
+        path: RoutesName.orderDetails,
+        builder: (context, state) => const OrderDetailsPage(),
       ),
 
       GoRoute(
@@ -106,48 +234,14 @@ class AppRouter {
         path: RoutesName.confirmLocation,
         builder: (context, state) => const ConfirmLocationPage(),
       ),
-      GoRoute(
-        path: RoutesName.bookingDetails,
-        builder: (context, state) => const BookingDetails(),
-      ),
-      GoRoute(
-        path: RoutesName.chat,
-        builder: (context, state) => const ChatPage(),
-      ),
-      GoRoute(
-        path: RoutesName.call,
-        builder: (context, state) => const CallPage(),
-      ),
-      GoRoute(
-        path: RoutesName.orderDetails,
-        builder: (context, state) => const OrderDetailsPage(),
-      ),
-      GoRoute(
-        path: RoutesName.forgetPassword,
-        builder: (context, state) => BlocProvider(
-          create: (context) => getIt<ForgetPasswordCubit>(),
-          child: const ForgetPasswordPage(),
-        ),
-      ),
-
-      GoRoute(
-        path: RoutesName.verifyUser,
-        builder: (context, state) => const VerifyUserPage(),
-      ),
-
-      GoRoute(
-        path: RoutesName.resetPassword,
-        builder: (context, state) => const ResetPassPage(),
-      ),
-
-      GoRoute(
-        path: RoutesName.passwordChanged,
-        builder: (context, state) => const PasswordChangedPage(),
-      ),
     ],
 
     errorBuilder: (context, state) {
-      return const Scaffold(body: Center(child: Text('Page not found')));
+      return const Scaffold(
+        body: Center(
+          child: Text('Page not found'),
+        ),
+      );
     },
   );
 }
