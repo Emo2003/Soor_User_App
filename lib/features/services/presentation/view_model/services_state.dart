@@ -1,3 +1,4 @@
+import 'package:soor_app/features/orders/domain/entities/booking_entity.dart';
 
 import '../../domain/entities/service_entity.dart';
 
@@ -17,4 +18,18 @@ class ServicesFailure extends ServicesState {
   final String errorMessage;
 
   ServicesFailure({required this.errorMessage});
+}
+
+class BookingCreateLoading extends ServicesState {}
+
+class BookingCreateSuccess extends ServicesState {
+  final BookingEntity? bookingData;
+
+  BookingCreateSuccess({required this.bookingData});
+}
+
+class BookingCreateFailure extends ServicesState {
+  final String errorMessage;
+
+  BookingCreateFailure({required this.errorMessage});
 }

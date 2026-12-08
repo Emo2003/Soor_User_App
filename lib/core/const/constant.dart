@@ -10,4 +10,5 @@ class Constant {
   static final String homeSlides = '/sliders';
   static final String profileData = '/auth/profile';
   static final String profileUpdate = '/auth/update-profile';
+  static final String booking = '/bookings';
 }

@@ -54,7 +54,9 @@ class GuardsCountContainer extends StatelessWidget {
                 style: StyleManager.whiteText,
               ),
               5.horizontalSpace,
-              Text("(3 Hours Minimum)".tr(), style: StyleManager.hintText),
+              Text("(3 Hours Minimum)".tr(), style: StyleManager.hintText.copyWith(
+                fontSize: 12.sp,
+              )),
             ],
           ),
           12.verticalSpace,
