@@ -1,16 +1,11 @@
-import '../../../domain/entities/services_entities/home_services_entity.dart';
 import 'Pagination.dart';
+import '../../domain/entities/services_entity.dart';
 import 'ServicesData.dart';
 
-class HomeServicesModel extends HomeServicesEntity {
-  HomeServicesModel({
-    super.status,
-    super.message,
-    super.data,
-    super.pagination,
-  });
+class ServicesModel extends ServicesEntity {
+  ServicesModel({super.status, super.message, super.data, super.pagination});
 
-  HomeServicesModel.fromJson(Map<String, dynamic> json) {
+  ServicesModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
 
@@ -32,9 +27,7 @@ class HomeServicesModel extends HomeServicesEntity {
       'status': status,
       'message': message,
       'data': {
-        'data': data
-            ?.map((e) => (e as ServicesData).toJson())
-            .toList(),
+        'data': data?.map((e) => (e as ServicesData).toJson()).toList(),
         'pagination': (pagination as ServicesPagination?)?.toJson(),
       },
     };

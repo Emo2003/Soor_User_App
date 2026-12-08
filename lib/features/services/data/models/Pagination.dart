@@ -1,4 +1,5 @@
-import '../../../domain/entities/services_entities/services_pagination_entity.dart';
+
+import '../../domain/entities/services_pagination_entity.dart';
 
 class ServicesPagination extends ServicesPaginationEntity {
   ServicesPagination({

@@ -1,6 +1,6 @@
-import '../../../domain/entities/services_entities/services_entity.dart';
+import '../../domain/entities/service_entity.dart';
 
-class ServicesData extends ServicesEntity {
+class ServicesData extends ServiceEntity {
   ServicesData({
     super.id,
     super.sliderId,

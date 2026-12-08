@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:soor_app/core/error/failure.dart';
 import 'package:soor_app/features/home/data/data_source/home_data_source.dart';
-import 'package:soor_app/features/home/domain/entities/services_entities/home_services_entity.dart';
+import 'package:soor_app/features/services/domain/entities/services_entity.dart';
 import 'package:soor_app/features/home/domain/entities/slides_enities/home_slide_entity.dart';
 import 'package:soor_app/features/home/domain/repository/home_repo.dart';
 
@@ -14,7 +14,7 @@ class HomeRepoImp implements HomeRepo {
   HomeRepoImp({required this.homeDataSource});
 
   @override
-  Future<Either<Failure, HomeServicesEntity>> getHomeServices({
+  Future<Either<Failure,ServicesEntity>> getHomeServices({
     required num? page,
   }) async {
     try {
