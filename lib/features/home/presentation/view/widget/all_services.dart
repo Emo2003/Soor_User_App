@@ -1,32 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:soor_app/core/const/assets_manager.dart';
 import 'package:soor_app/features/home/presentation/view/widget/service_container.dart';
-
-import '../../../../../core/const/assets_manager.dart';
-import '../../../../../core/themes/color_manager.dart';
-
+import 'package:soor_app/features/services/domain/entities/service_entity.dart';
 
 class AllServices extends StatelessWidget {
-  const AllServices({super.key});
+  final List<ServiceEntity> serviceEntity;
+
+  const AllServices({super.key, required this.serviceEntity});
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        ServiceContainer(
-          title: "Personal Request",
-          iconPath: AssetsManager.singleUser,
-          firstColor: ColorManager.secondary,
-          secondColor: ColorManager.brown,
-        ),
-        20.horizontalSpace,
-        ServiceContainer(
-          title: "Occasions",
-          iconPath: AssetsManager.doubleUser,
-          firstColor: ColorManager.babyBlue,
-          secondColor: ColorManager.darkBlue,
-        ),
-      ],
+    return SizedBox(
+      height: 80.h,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        separatorBuilder: (context, index) => 20.horizontalSpace,
+        itemCount: serviceEntity.length,
+        itemBuilder: (context, index) {
+          final service = serviceEntity[index];
+
+          return ServiceContainer(
+            service: service,
+            iconPath: service.iconUrl ?? AssetsManager.singleUser,
+            isEvents: service.serviceName == "Events",
+          );
+        },
+      ),
     );
   }
 }

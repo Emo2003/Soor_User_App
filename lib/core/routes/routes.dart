@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -40,7 +39,8 @@ import 'package:soor_app/features/profile/presentation/view/profile_page.dart';
 import 'package:soor_app/features/profile/presentation/view/user_edit_page.dart';
 import 'package:soor_app/features/profile/presentation/view_model/profile_cubit.dart';
 
-import 'package:soor_app/features/services/services_page.dart';
+import 'package:soor_app/features/services/presentation/view/services_page.dart';
+import 'package:soor_app/features/services/presentation/view_model/services_cubit.dart';
 
 import '../config/get_config.dart';
 import '../services/storage_services.dart';
@@ -122,9 +122,7 @@ class AppRouter {
 
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return LayoutPage(
-            navigationShell: navigationShell,
-          );
+          return LayoutPage(navigationShell: navigationShell);
         },
 
         branches: [
@@ -133,7 +131,9 @@ class AppRouter {
               GoRoute(
                 path: RoutesName.home,
                 builder: (context, state) => BlocProvider(
-                  create: (_) => getIt<HomeCubit>()..getHomeSlides(),
+                  create: (_) => getIt<HomeCubit>()
+                    ..getHomeSlides()
+                    ..getHomeServices(),
                   child: const HomePage(),
                 ),
               ),
@@ -144,7 +144,10 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RoutesName.services,
-                builder: (context, state) => const ServicesPage(),
+                builder: (context, state) => BlocProvider(
+                  create: (_) => getIt<ServicesCubit>()..getAllServices(),
+                  child: const ServicesPage(),
+                ),
               ),
             ],
           ),
@@ -163,8 +166,7 @@ class AppRouter {
               ShellRoute(
                 builder: (context, state, child) {
                   return BlocProvider(
-                    create: (_) => getIt<ProfileCubit>()
-                      ..getProfileData(),
+                    create: (_) => getIt<ProfileCubit>()..getProfileData(),
                     child: child,
                   );
                 },
@@ -237,11 +239,7 @@ class AppRouter {
     ],
 
     errorBuilder: (context, state) {
-      return const Scaffold(
-        body: Center(
-          child: Text('Page not found'),
-        ),
-      );
+      return const Scaffold(body: Center(child: Text('Page not found')));
     },
   );
 }

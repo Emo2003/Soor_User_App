@@ -1,3 +1,4 @@
+
 import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:soor_app/features/home/domain/use_cases/services_use_case.dart';
@@ -9,24 +10,58 @@ class HomeCubit extends Cubit<HomeState> {
   final ServicesUseCase servicesUseCase;
   final SlidesUseCase slidesUseCase;
 
-  HomeCubit(this.servicesUseCase, this.slidesUseCase) : super(HomeInitial());
+  HomeCubit(this.servicesUseCase, this.slidesUseCase)
+      : super(const HomeState());
 
-  Future<void> getHomeServices({required num? page}) async {
-    emit(HomeServicesLoading());
+  num? page = 5;
+
+  Future<void> getHomeServices() async {
+    emit(state.copyWith(
+      servicesStatus: HomeStatus.loading,
+      servicesError: null,
+    ));
+
     final result = await servicesUseCase.call(page: page);
+
     result.fold(
-      (failure) => emit(HomeServicesError(failure.message)),
-      (homeSlidesEntity) => emit(HomeServicesSuccess(homeSlidesEntity.data!)),
+          (failure) {
+        emit(state.copyWith(
+          servicesStatus: HomeStatus.error,
+          servicesError: failure.message,
+        ));
+      },
+          (response) {
+        emit(state.copyWith(
+          servicesStatus: HomeStatus.success,
+          servicesData: response.data ?? [],
+          servicesError: null,
+        ));
+      },
     );
   }
 
   Future<void> getHomeSlides() async {
-    emit(HomeSlidesLoading());
+    emit(state.copyWith(
+      slidesStatus: HomeStatus.loading,
+      slidesError: null,
+    ));
+
     final result = await slidesUseCase.call();
+
     result.fold(
-      (failure) => emit(HomeSlidesError(failure.message)),
-      (homeSlidesEntity) =>
-          emit(HomeSlidesSuccess(homeSlidesEntity.slidesData!)),
+          (failure) {
+        emit(state.copyWith(
+          slidesStatus: HomeStatus.error,
+          slidesError: failure.message,
+        ));
+      },
+          (response) {
+        emit(state.copyWith(
+          slidesStatus: HomeStatus.success,
+          slidesData: response.slidesData ?? [],
+          slidesError: null,
+        ));
+      },
     );
   }
 }

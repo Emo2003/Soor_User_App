@@ -83,6 +83,18 @@ import 'package:soor_app/features/profile/domain/use_cases/profile_update_use_ca
     as _i435;
 import 'package:soor_app/features/profile/presentation/view_model/profile_cubit.dart'
     as _i121;
+import 'package:soor_app/features/services/data/data_source/services_data_source.dart'
+    as _i532;
+import 'package:soor_app/features/services/data/data_source/services_data_source_imp.dart'
+    as _i520;
+import 'package:soor_app/features/services/data/repository/services_repo_imp.dart'
+    as _i406;
+import 'package:soor_app/features/services/domain/repository/services_repo.dart'
+    as _i161;
+import 'package:soor_app/features/services/domain/use_cases/services_use_case.dart'
+    as _i198;
+import 'package:soor_app/features/services/presentation/view_model/services_cubit.dart'
+    as _i411;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -92,6 +104,11 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i539.NetworkService>(() => _i539.NetworkService());
+    gh.factory<_i532.ServicesDataSource>(
+      () => _i520.ServicesDataSourceImp(
+        networkService: gh<_i539.NetworkService>(),
+      ),
+    );
     gh.factory<_i51.ForgetPasswordDataSource>(
       () => _i805.ForgetPassDataSourceImp(
         networkService: gh<_i539.NetworkService>(),
@@ -135,6 +152,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i564.ProfileRepo>(
       () => _i313.ProfileRepoImp(gh<_i214.ProfileDataSource>()),
     );
+    gh.factory<_i411.ServicesCubit>(
+      () => _i411.ServicesCubit(servicesUseCase: gh<_i87.ServicesUseCase>()),
+    );
+    gh.factory<_i161.ServicesRepo>(
+      () => _i406.ServicesRepoImp(
+        servicesDataSource: gh<_i532.ServicesDataSource>(),
+      ),
+    );
     gh.factory<_i866.RegisterRepo>(
       () => _i100.RegisterRepoImp(
         registerDataSource: gh<_i213.RegisterDataSource>(),
@@ -142,6 +167,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i807.LoginRepo>(
       () => _i105.LoginRepoImp(loginDataSource: gh<_i625.LoginDataSource>()),
+    );
+    gh.factory<_i198.ServicesUseCase>(
+      () => _i198.ServicesUseCase(servicesRepo: gh<_i161.ServicesRepo>()),
     );
     gh.factory<_i571.LoginUseCase>(
       () => _i571.LoginUseCase(loginRepo: gh<_i807.LoginRepo>()),

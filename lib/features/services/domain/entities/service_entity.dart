@@ -1,4 +1,4 @@
-class ServicesEntity {
+class ServiceEntity {
   int? id;
   int? sliderId;
   String? name;
@@ -27,7 +27,7 @@ class ServicesEntity {
   int? serviceOrder;
   String? currency;
 
-  ServicesEntity({
+  ServiceEntity({
     this.id,
     this.sliderId,
     this.name,
