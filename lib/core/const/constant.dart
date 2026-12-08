@@ -8,4 +8,6 @@ class Constant {
   static final String verifyCode = '/auth/verify-code';
   static final String homeServices = '/services';
   static final String homeSlides = '/sliders';
+  static final String profileData = '/auth/profile';
+  static final String profileUpdate = '/auth/update-profile';
 }
