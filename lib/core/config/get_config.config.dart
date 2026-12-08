@@ -55,6 +55,22 @@ import 'package:soor_app/features/auth/register/domain/use_cases/register_use_ca
     as _i791;
 import 'package:soor_app/features/auth/register/presentation/view_model/register_cubit.dart'
     as _i514;
+import 'package:soor_app/features/booking/data/data_source/booking_data_source.dart'
+    as _i719;
+import 'package:soor_app/features/booking/data/data_source/booking_data_source_imp.dart'
+    as _i314;
+import 'package:soor_app/features/booking/data/repository/booking_repo_imp.dart'
+    as _i409;
+import 'package:soor_app/features/booking/domain/repository/booking_repo.dart'
+    as _i504;
+import 'package:soor_app/features/booking/domain/use_cases/add_rating_use_case.dart'
+    as _i905;
+import 'package:soor_app/features/booking/domain/use_cases/booking_use_case.dart'
+    as _i188;
+import 'package:soor_app/features/booking/domain/use_cases/get_rating_use_case.dart'
+    as _i611;
+import 'package:soor_app/features/booking/presentation/view_model/booking_cubit.dart'
+    as _i215;
 import 'package:soor_app/features/home/data/data_source/home_data_source.dart'
     as _i212;
 import 'package:soor_app/features/home/data/data_source/home_data_source_imp.dart'
@@ -123,6 +139,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i212.HomeDataSource>(
       () => _i907.HomeDataSourceImp(networkService: gh<_i539.NetworkService>()),
     );
+    gh.factory<_i719.BookingDataSource>(
+      () => _i314.BookingDataSourceImp(
+        networkService: gh<_i539.NetworkService>(),
+      ),
+    );
     gh.factory<_i213.RegisterDataSource>(
       () => _i976.RegisterDataSourceImp(
         networkService: gh<_i539.NetworkService>(),
@@ -154,6 +175,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i564.ProfileRepo>(
       () => _i313.ProfileRepoImp(gh<_i214.ProfileDataSource>()),
     );
+    gh.factory<_i504.BookingRepo>(
+      () => _i409.BookingRepoImp(
+        bookingDataSource: gh<_i719.BookingDataSource>(),
+      ),
+    );
     gh.factory<_i161.ServicesRepo>(
       () => _i406.ServicesRepoImp(
         servicesDataSource: gh<_i532.ServicesDataSource>(),
@@ -163,6 +189,15 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i100.RegisterRepoImp(
         registerDataSource: gh<_i213.RegisterDataSource>(),
       ),
+    );
+    gh.factory<_i905.AddRatingUseCase>(
+      () => _i905.AddRatingUseCase(bookingRepo: gh<_i504.BookingRepo>()),
+    );
+    gh.factory<_i188.BookingUseCase>(
+      () => _i188.BookingUseCase(bookingRepo: gh<_i504.BookingRepo>()),
+    );
+    gh.factory<_i611.GetRatingUseCase>(
+      () => _i611.GetRatingUseCase(bookingRepo: gh<_i504.BookingRepo>()),
     );
     gh.factory<_i807.LoginRepo>(
       () => _i105.LoginRepoImp(loginDataSource: gh<_i625.LoginDataSource>()),
@@ -194,6 +229,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i514.RegisterCubit>(
       () => _i514.RegisterCubit(registerRepo: gh<_i866.RegisterRepo>()),
+    );
+    gh.factory<_i215.BookingCubit>(
+      () => _i215.BookingCubit(
+        bookingUseCase: gh<_i188.BookingUseCase>(),
+        addRatingUseCase: gh<_i905.AddRatingUseCase>(),
+        getRatingUseCase: gh<_i611.GetRatingUseCase>(),
+      ),
     );
     gh.factory<_i883.ProfileDataUseCase>(
       () => _i883.ProfileDataUseCase(profileRepo: gh<_i564.ProfileRepo>()),
