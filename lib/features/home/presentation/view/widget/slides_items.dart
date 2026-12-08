@@ -67,7 +67,7 @@ class SlidesItems extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  if (description.isNotEmpty) 20.verticalSpace,
+                 20.verticalSpace,
                   Text(
                     description,
                     maxLines: 2,
@@ -77,7 +77,6 @@ class SlidesItems extends StatelessWidget {
                       height: 1.3,
                     ),
                   ),
-                  if (buttonText.isNotEmpty) ...[
                     10.verticalSpace,
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
@@ -103,7 +102,7 @@ class SlidesItems extends StatelessWidget {
                         ],
                       ),
                     ),
-                  ],
+
                 ],
               ),
             ),

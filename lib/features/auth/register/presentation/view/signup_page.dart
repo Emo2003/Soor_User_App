@@ -43,7 +43,7 @@ class _SignupPageState extends State<SignupPage> {
               context,
               message: 'Your Account Created Successfully'.tr(),
             );
-            context.go(RoutesName.layout);
+            context.go(RoutesName.home);
           }
         },
         builder: (context, state) {

@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soor_app/core/routes/routes_name.dart';
+import 'package:soor_app/features/profile/domain/entities/profile_data_entity.dart';
 
-import '../../../core/const/assets_manager.dart';
-import '../../../core/themes/color_manager.dart';
-import '../../../core/themes/style_manager.dart';
+import '../../../../../core/const/assets_manager.dart';
+import '../../../../../core/themes/color_manager.dart';
+import '../../../../../core/themes/style_manager.dart';
 
 class UserDataContainer extends StatelessWidget {
-  const UserDataContainer({super.key});
+  final ProfileDataEntity? profileData;
+
+  const UserDataContainer({super.key,required this.profileData});
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +29,15 @@ class UserDataContainer extends StatelessWidget {
               color: ColorManager.babyBlue,
               shape: BoxShape.circle,
             ),
-            child: Image.asset(
+            child: profileData?.userImg != null
+                ? Image.network(
+              profileData!.userImg!,
+              width: 40.w,
+              height: 40.h,
+              fit: BoxFit.cover,
+            )
+                : Image.asset(
               AssetsManager.person,
-              color: ColorManager.gray,
               width: 40.w,
               height: 40.h,
             ),
@@ -39,12 +48,15 @@ class UserDataContainer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "John Doe",
+                  profileData?.userName ?? "User Name",
                   style: StyleManager.whiteText.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                Text("+966000000000", style: StyleManager.hintText),
+                Text(
+                  profileData?.userPhone ?? "+966500000000",
+                  style: StyleManager.hintText,
+                ),
               ],
             ),
           ),
