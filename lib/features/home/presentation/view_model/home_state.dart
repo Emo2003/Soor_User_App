@@ -1,36 +1,47 @@
-import '../../domain/entities/services_entities/services_entity.dart';
+
+import '../../../services/domain/entities/service_entity.dart';
 import '../../domain/entities/slides_enities/slides_entity.dart';
 
-sealed class HomeState {}
-
-class HomeInitial extends HomeState {}
-
-//home services
-class HomeServicesLoading extends HomeState {}
-
-class HomeServicesSuccess extends HomeState {
-  final List<ServicesEntity> data;
-
-  HomeServicesSuccess(this.data);
+enum HomeStatus {
+  initial,
+  loading,
+  success,
+  error,
 }
 
-class HomeServicesError extends HomeState {
-  final String message;
+class HomeState {
+  final HomeStatus slidesStatus;
+  final List<SlidesEntity> slidesData;
+  final String? slidesError;
 
-  HomeServicesError(this.message);
-}
+  final HomeStatus servicesStatus;
+  final List<ServiceEntity> servicesData;
+  final String? servicesError;
 
-//home slides
-class HomeSlidesLoading extends HomeState {}
+  const HomeState({
+    this.slidesStatus = HomeStatus.initial,
+    this.slidesData = const [],
+    this.slidesError,
+    this.servicesStatus = HomeStatus.initial,
+    this.servicesData = const [],
+    this.servicesError,
+  });
 
-class HomeSlidesSuccess extends HomeState {
-  final List<SlidesEntity> data;
-
-  HomeSlidesSuccess(this.data);
-}
-
-class HomeSlidesError extends HomeState {
-  final String message;
-
-  HomeSlidesError(this.message);
+  HomeState copyWith({
+    HomeStatus? slidesStatus,
+    List<SlidesEntity>? slidesData,
+    String? slidesError,
+    HomeStatus? servicesStatus,
+    List<ServiceEntity>? servicesData,
+    String? servicesError,
+  }) {
+    return HomeState(
+      slidesStatus: slidesStatus ?? this.slidesStatus,
+      slidesData: slidesData ?? this.slidesData,
+      slidesError: slidesError,
+      servicesStatus: servicesStatus ?? this.servicesStatus,
+      servicesData: servicesData ?? this.servicesData,
+      servicesError: servicesError,
+    );
+  }
 }
