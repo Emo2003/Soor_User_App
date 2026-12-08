@@ -91,6 +91,8 @@ import 'package:soor_app/features/services/data/repository/services_repo_imp.dar
     as _i406;
 import 'package:soor_app/features/services/domain/repository/services_repo.dart'
     as _i161;
+import 'package:soor_app/features/services/domain/use_cases/create_booking_use_case.dart'
+    as _i803;
 import 'package:soor_app/features/services/domain/use_cases/services_use_case.dart'
     as _i198;
 import 'package:soor_app/features/services/presentation/view_model/services_cubit.dart'
@@ -152,9 +154,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i564.ProfileRepo>(
       () => _i313.ProfileRepoImp(gh<_i214.ProfileDataSource>()),
     );
-    gh.factory<_i411.ServicesCubit>(
-      () => _i411.ServicesCubit(servicesUseCase: gh<_i87.ServicesUseCase>()),
-    );
     gh.factory<_i161.ServicesRepo>(
       () => _i406.ServicesRepoImp(
         servicesDataSource: gh<_i532.ServicesDataSource>(),
@@ -167,6 +166,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i807.LoginRepo>(
       () => _i105.LoginRepoImp(loginDataSource: gh<_i625.LoginDataSource>()),
+    );
+    gh.factory<_i803.CreateBookingUseCase>(
+      () => _i803.CreateBookingUseCase(servicesRepo: gh<_i161.ServicesRepo>()),
     );
     gh.factory<_i198.ServicesUseCase>(
       () => _i198.ServicesUseCase(servicesRepo: gh<_i161.ServicesRepo>()),
@@ -198,6 +200,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i435.ProfileUpdateUseCase>(
       () => _i435.ProfileUpdateUseCase(profileRepo: gh<_i564.ProfileRepo>()),
+    );
+    gh.factory<_i411.ServicesCubit>(
+      () => _i411.ServicesCubit(
+        servicesUseCase: gh<_i87.ServicesUseCase>(),
+        createBookingUseCase: gh<_i803.CreateBookingUseCase>(),
+      ),
     );
     gh.factory<_i712.LoginCubit>(
       () => _i712.LoginCubit(loginUseCase: gh<_i571.LoginUseCase>()),
