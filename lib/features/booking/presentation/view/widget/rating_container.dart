@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:soor_app/core/const/dummy_data.dart';
 import 'package:soor_app/core/widgets/custom_second_btn.dart';
 
-import '../../../core/themes/color_manager.dart';
+import '../../../../../core/themes/color_manager.dart';
 import 'add_rating_container.dart';
 import 'header_add_container.dart';
 

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:soor_app/features/booking/widget/adding_extra_time_container.dart';
-import 'package:soor_app/features/booking/widget/booking_details_app_bar.dart';
-import 'package:soor_app/features/booking/widget/booking_details_container.dart';
-import 'package:soor_app/features/booking/widget/custom_bottom_btn.dart';
-import 'package:soor_app/features/booking/widget/order_live.dart';
-import 'package:soor_app/features/booking/widget/payment_method_container.dart';
-import 'package:soor_app/features/booking/widget/payment_summary_container.dart';
-import 'package:soor_app/features/booking/widget/rating_container.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/adding_extra_time_container.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/booking_details_app_bar.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/booking_details_container.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/custom_bottom_btn.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/order_live.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/payment_method_container.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/payment_summary_container.dart';
+import 'package:soor_app/features/booking/presentation/view/widget/rating_container.dart';
 
-import '../home/presentation/view/widget/extra_time_container.dart';
+import '../../../home/presentation/view/widget/extra_time_container.dart';
 
 class BookingDetails extends StatefulWidget {
   const BookingDetails({super.key});
