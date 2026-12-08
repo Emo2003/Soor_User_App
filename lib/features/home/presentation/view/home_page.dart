@@ -14,6 +14,7 @@ import 'package:soor_app/features/home/presentation/view_model/home_cubit.dart';
 import 'package:soor_app/features/home/presentation/view_model/home_state.dart';
 
 import '../../../../core/themes/color_manager.dart';
+import '../../../../core/themes/style_manager.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -23,12 +24,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<HomeCubit>().getHomeSlides();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,35 +44,66 @@ class _HomePageState extends State<HomePage> {
             children: [
               BlocBuilder<HomeCubit, HomeState>(
                 buildWhen: (previous, current) =>
-                    current is HomeSlidesLoading ||
-                    current is HomeSlidesError ||
-                    current is HomeSlidesSuccess,
+                    previous.slidesStatus != current.slidesStatus ||
+                    previous.slidesData != current.slidesData ||
+                    previous.slidesError != current.slidesError,
                 builder: (context, state) {
-                  debugPrint('STATE => $state');
-                  if (state is HomeSlidesLoading) {
-                    return SizedBox(
-                      height: 170.h,
-                      child: Center(
+                  switch (state.slidesStatus) {
+                    case HomeStatus.loading:
+                      return Center(
                         child: CircularProgressIndicator(
                           color: ColorManager.secondary,
                         ),
-                      ),
-                    );
-                  } else if (state is HomeSlidesError) {
-                    return SizedBox(
-                      height: 170.h,
-                      child: Center(child: Text(state.message)),
-                    );
-                  } else if (state is HomeSlidesSuccess) {
-                    return PageViewHeader(slides: state.data);
+                      );
+
+                    case HomeStatus.error:
+                      return Center(child: Text(state.slidesError ?? ''));
+
+                    case HomeStatus.success:
+                      return PageViewHeader(slides: state.slidesData);
+
+                    case HomeStatus.initial:
+                      return SizedBox();
                   }
-                  return SizedBox(height: 170.h);
                 },
               ),
+
               20.verticalSpace,
               ServiceRow(),
               20.verticalSpace,
-              AllServices(),
+
+              BlocBuilder<HomeCubit, HomeState>(
+                buildWhen: (previous, current) =>
+                    previous.servicesStatus != current.servicesStatus ||
+                    previous.servicesData != current.servicesData ||
+                    previous.servicesError != current.servicesError,
+                builder: (context, state) {
+                  switch (state.servicesStatus) {
+                    case HomeStatus.loading:
+                      return Center(
+                        child: CircularProgressIndicator(
+                          color: ColorManager.secondary,
+                        ),
+                      );
+
+                    case HomeStatus.error:
+                      return Center(
+                        child: Text(
+                          state.servicesError ?? '',
+                          style: StyleManager.whiteText.copyWith(
+                            color: ColorManager.red,
+                          ),
+                        ),
+                      );
+
+                    case HomeStatus.success:
+                      return AllServices(serviceEntity: state.servicesData);
+
+                    case HomeStatus.initial:
+                      return const SizedBox();
+                  }
+                },
+              ),
               20.verticalSpace,
               HeaderText(title: "Current Booking"),
               20.verticalSpace,
