@@ -10,8 +10,6 @@ import 'package:soor_app/features/orders/widget/payment_methods_container.dart';
 import '../../core/widgets/custom_second_btn.dart';
 import '../booking/presentation/view/widget/booking_details_container.dart';
 import '../booking/presentation/view/widget/payment_summary_container.dart';
-import '../booking/widget/booking_details_container.dart';
-import '../booking/widget/payment_summary_container.dart';
 import '../confirm_location/widget/custom_app_bar.dart' show CustomAppBar;
 import '../confirm_location/widget/location_data.dart';
 
