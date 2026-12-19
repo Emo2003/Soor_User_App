@@ -60,7 +60,7 @@ import 'package:soor_app/features/booking/data/data_source/booking_data_source.d
 import 'package:soor_app/features/booking/data/data_source/booking_data_source_imp.dart'
     as _i314;
 import 'package:soor_app/features/booking/data/repository/booking_repo_imp.dart'
-    as _i409;
+    as _i410;
 import 'package:soor_app/features/booking/domain/repository/booking_repo.dart'
     as _i504;
 import 'package:soor_app/features/booking/domain/use_cases/add_rating_use_case.dart'
@@ -71,6 +71,26 @@ import 'package:soor_app/features/booking/domain/use_cases/get_rating_use_case.d
     as _i611;
 import 'package:soor_app/features/booking/presentation/view_model/booking_cubit.dart'
     as _i215;
+import 'package:soor_app/features/chat/data/data_source/chat_data_source.dart'
+    as _i288;
+import 'package:soor_app/features/chat/data/data_source/chat_data_source_imp.dart'
+    as _i30;
+import 'package:soor_app/features/chat/data/repository/chat_repo_imp.dart'
+    as _i71;
+import 'package:soor_app/features/chat/domain/repository/chat_repo.dart'
+    as _i226;
+import 'package:soor_app/features/chat/domain/use_cases/chat_messages_use_Case.dart'
+    as _i85;
+import 'package:soor_app/features/chat/domain/use_cases/chats_room_use_case.dart'
+    as _i473;
+import 'package:soor_app/features/chat/domain/use_cases/chats_unread_use_case.dart'
+    as _i198;
+import 'package:soor_app/features/chat/domain/use_cases/send_message_use_case.dart'
+    as _i882;
+import 'package:soor_app/features/chat/domain/use_cases/start_chat_use_case.dart'
+    as _i409;
+import 'package:soor_app/features/chat/presentation/view_model/chat_cubit.dart'
+    as _i703;
 import 'package:soor_app/features/home/data/data_source/home_data_source.dart'
     as _i212;
 import 'package:soor_app/features/home/data/data_source/home_data_source_imp.dart'
@@ -85,6 +105,24 @@ import 'package:soor_app/features/home/domain/use_cases/slides_use_case.dart'
     as _i677;
 import 'package:soor_app/features/home/presentation/view_model/home_cubit.dart'
     as _i460;
+import 'package:soor_app/features/notifications/data/data_source/notification_data_source.dart'
+    as _i592;
+import 'package:soor_app/features/notifications/data/data_source/notification_data_source_imp.dart'
+    as _i1063;
+import 'package:soor_app/features/notifications/data/repository/notification_repo_imp.dart'
+    as _i842;
+import 'package:soor_app/features/notifications/domain/repository/notification_repo.dart'
+    as _i431;
+import 'package:soor_app/features/notifications/domain/use_cases/delete_notification_use_case.dart'
+    as _i413;
+import 'package:soor_app/features/notifications/domain/use_cases/mark_notification_use_case.dart'
+    as _i402;
+import 'package:soor_app/features/notifications/domain/use_cases/notifications_use_case.dart'
+    as _i957;
+import 'package:soor_app/features/notifications/domain/use_cases/unread_notification_use_case.dart'
+    as _i724;
+import 'package:soor_app/features/notifications/presentation/view_model/notification_cubit.dart'
+    as _i991;
 import 'package:soor_app/features/profile/data/data_source/profile_data_source.dart'
     as _i214;
 import 'package:soor_app/features/profile/data/data_source/profile_data_source_imp.dart'
@@ -110,7 +148,7 @@ import 'package:soor_app/features/services/domain/repository/services_repo.dart'
 import 'package:soor_app/features/services/domain/use_cases/create_booking_use_case.dart'
     as _i803;
 import 'package:soor_app/features/services/domain/use_cases/services_use_case.dart'
-    as _i198;
+    as _i199;
 import 'package:soor_app/features/services/presentation/view_model/services_cubit.dart'
     as _i411;
 
@@ -139,6 +177,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i212.HomeDataSource>(
       () => _i907.HomeDataSourceImp(networkService: gh<_i539.NetworkService>()),
     );
+    gh.factory<_i288.ChatDataSource>(
+      () => _i30.ChatDataSourceImp(networkService: gh<_i539.NetworkService>()),
+    );
     gh.factory<_i719.BookingDataSource>(
       () => _i314.BookingDataSourceImp(
         networkService: gh<_i539.NetworkService>(),
@@ -151,6 +192,19 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i472.HomeRepo>(
       () => _i408.HomeRepoImp(homeDataSource: gh<_i212.HomeDataSource>()),
+    );
+    gh.factory<_i592.NotificationDataSource>(
+      () => _i1063.NotificationDataSourceImp(
+        networkService: gh<_i539.NetworkService>(),
+      ),
+    );
+    gh.factory<_i226.ChatRepo>(
+      () => _i71.ChatRepoImp(chatDataSource: gh<_i288.ChatDataSource>()),
+    );
+    gh.factory<_i431.NotificationRepo>(
+      () => _i842.NotificationRepoImp(
+        notificationDataSource: gh<_i592.NotificationDataSource>(),
+      ),
     );
     gh.factory<_i214.ProfileDataSource>(
       () => _i789.ProfileDataSourceImp(gh<_i539.NetworkService>()),
@@ -172,12 +226,36 @@ extension GetItInjectableX on _i174.GetIt {
         forgetPasswordDataSource: gh<_i51.ForgetPasswordDataSource>(),
       ),
     );
+    gh.factory<_i85.ChatMessagesUseCase>(
+      () => _i85.ChatMessagesUseCase(chatRepo: gh<_i226.ChatRepo>()),
+    );
+    gh.factory<_i473.ChatsRoomUseCase>(
+      () => _i473.ChatsRoomUseCase(chatRepo: gh<_i226.ChatRepo>()),
+    );
+    gh.factory<_i198.ChatsUnreadUseCase>(
+      () => _i198.ChatsUnreadUseCase(chatRepo: gh<_i226.ChatRepo>()),
+    );
+    gh.factory<_i882.SendMessageUseCase>(
+      () => _i882.SendMessageUseCase(chatRepo: gh<_i226.ChatRepo>()),
+    );
+    gh.factory<_i409.StartChatUseCase>(
+      () => _i409.StartChatUseCase(chatRepo: gh<_i226.ChatRepo>()),
+    );
     gh.factory<_i564.ProfileRepo>(
       () => _i313.ProfileRepoImp(gh<_i214.ProfileDataSource>()),
     );
     gh.factory<_i504.BookingRepo>(
-      () => _i409.BookingRepoImp(
+      () => _i410.BookingRepoImp(
         bookingDataSource: gh<_i719.BookingDataSource>(),
+      ),
+    );
+    gh.factory<_i703.ChatCubit>(
+      () => _i703.ChatCubit(
+        chatMessagesUseCase: gh<_i85.ChatMessagesUseCase>(),
+        chatsUnreadUseCase: gh<_i198.ChatsUnreadUseCase>(),
+        chatsRoomUseCase: gh<_i473.ChatsRoomUseCase>(),
+        sendMessageUseCase: gh<_i882.SendMessageUseCase>(),
+        startChatUseCase: gh<_i409.StartChatUseCase>(),
       ),
     );
     gh.factory<_i161.ServicesRepo>(
@@ -205,8 +283,28 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i803.CreateBookingUseCase>(
       () => _i803.CreateBookingUseCase(servicesRepo: gh<_i161.ServicesRepo>()),
     );
-    gh.factory<_i198.ServicesUseCase>(
-      () => _i198.ServicesUseCase(servicesRepo: gh<_i161.ServicesRepo>()),
+    gh.factory<_i199.ServicesUseCase>(
+      () => _i199.ServicesUseCase(servicesRepo: gh<_i161.ServicesRepo>()),
+    );
+    gh.factory<_i413.DeleteNotificationUseCase>(
+      () => _i413.DeleteNotificationUseCase(
+        notificationRepo: gh<_i431.NotificationRepo>(),
+      ),
+    );
+    gh.factory<_i402.MarkNotificationUseCase>(
+      () => _i402.MarkNotificationUseCase(
+        notificationRepo: gh<_i431.NotificationRepo>(),
+      ),
+    );
+    gh.factory<_i957.NotificationsUseCase>(
+      () => _i957.NotificationsUseCase(
+        notificationRepo: gh<_i431.NotificationRepo>(),
+      ),
+    );
+    gh.factory<_i724.UnreadNotificationUseCase>(
+      () => _i724.UnreadNotificationUseCase(
+        notificationRepo: gh<_i431.NotificationRepo>(),
+      ),
     );
     gh.factory<_i571.LoginUseCase>(
       () => _i571.LoginUseCase(loginRepo: gh<_i807.LoginRepo>()),
@@ -223,6 +321,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i175.VerifyCodeUseCase>(
       () => _i175.VerifyCodeUseCase(forgetPassRepo: gh<_i901.ForgetPassRepo>()),
+    );
+    gh.factory<_i991.NotificationCubit>(
+      () => _i991.NotificationCubit(
+        notificationsUseCase: gh<_i957.NotificationsUseCase>(),
+        unreadNotificationUseCase: gh<_i724.UnreadNotificationUseCase>(),
+        markAsReadNotificationUseCase: gh<_i402.MarkNotificationUseCase>(),
+        deleteNotificationUseCase: gh<_i413.DeleteNotificationUseCase>(),
+      ),
     );
     gh.factory<_i791.RegisterUseCase>(
       () => _i791.RegisterUseCase(registerRepo: gh<_i866.RegisterRepo>()),
