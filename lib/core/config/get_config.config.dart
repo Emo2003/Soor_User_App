@@ -244,6 +244,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i564.ProfileRepo>(
       () => _i313.ProfileRepoImp(gh<_i214.ProfileDataSource>()),
     );
+    gh.factory<_i411.ServicesCubit>(
+      () => _i411.ServicesCubit(servicesUseCase: gh<_i87.ServicesUseCase>()),
+    );
     gh.factory<_i504.BookingRepo>(
       () => _i410.BookingRepoImp(
         bookingDataSource: gh<_i719.BookingDataSource>(),
@@ -336,22 +339,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i514.RegisterCubit>(
       () => _i514.RegisterCubit(registerRepo: gh<_i866.RegisterRepo>()),
     );
-    gh.factory<_i215.BookingCubit>(
-      () => _i215.BookingCubit(
-        bookingUseCase: gh<_i188.BookingUseCase>(),
-        addRatingUseCase: gh<_i905.AddRatingUseCase>(),
-        getRatingUseCase: gh<_i611.GetRatingUseCase>(),
-      ),
-    );
     gh.factory<_i883.ProfileDataUseCase>(
       () => _i883.ProfileDataUseCase(profileRepo: gh<_i564.ProfileRepo>()),
     );
     gh.factory<_i435.ProfileUpdateUseCase>(
       () => _i435.ProfileUpdateUseCase(profileRepo: gh<_i564.ProfileRepo>()),
     );
-    gh.factory<_i411.ServicesCubit>(
-      () => _i411.ServicesCubit(
-        servicesUseCase: gh<_i87.ServicesUseCase>(),
+    gh.factory<_i215.BookingCubit>(
+      () => _i215.BookingCubit(
+        bookingUseCase: gh<_i188.BookingUseCase>(),
+        addRatingUseCase: gh<_i905.AddRatingUseCase>(),
+        getRatingUseCase: gh<_i611.GetRatingUseCase>(),
         createBookingUseCase: gh<_i803.CreateBookingUseCase>(),
       ),
     );

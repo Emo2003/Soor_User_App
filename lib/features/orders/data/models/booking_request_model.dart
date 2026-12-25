@@ -43,6 +43,77 @@ class BookingRequestModel {
     required this.paymentMethod,
   });
 
+  factory BookingRequestModel.empty() {
+    return BookingRequestModel(
+      serviceId: '',
+      lat: '',
+      long: '',
+      areaName: '',
+      buildingName: '',
+      floor: '',
+      addressDetails: '',
+      city: '',
+      region: '',
+      street: '',
+      startDatetime: '',
+      durationHours: '',
+      guardsCount: '',
+      dressType: '',
+      language: '',
+      hasCoordinator: '',
+      coordinatorName: '',
+      coordinatorPhone: '',
+      additionalNotes: '',
+      paymentMethod: '',
+    );
+  }
+
+  BookingRequestModel copyWith({
+    String? serviceId,
+    String? lat,
+    String? long,
+    String? areaName,
+    String? buildingName,
+    String? floor,
+    String? addressDetails,
+    String? city,
+    String? region,
+    String? street,
+    String? startDatetime,
+    String? durationHours,
+    String? guardsCount,
+    String? dressType,
+    String? language,
+    String? hasCoordinator,
+    String? coordinatorName,
+    String? coordinatorPhone,
+    String? additionalNotes,
+    String? paymentMethod,
+  }) {
+    return BookingRequestModel(
+      serviceId: serviceId ?? this.serviceId,
+      lat: lat ?? this.lat,
+      long: long ?? this.long,
+      areaName: areaName ?? this.areaName,
+      buildingName: buildingName ?? this.buildingName,
+      floor: floor ?? this.floor,
+      addressDetails: addressDetails ?? this.addressDetails,
+      city: city ?? this.city,
+      region: region ?? this.region,
+      street: street ?? this.street,
+      startDatetime: startDatetime ?? this.startDatetime,
+      durationHours: durationHours ?? this.durationHours,
+      guardsCount: guardsCount ?? this.guardsCount,
+      dressType: dressType ?? this.dressType,
+      language: language ?? this.language,
+      hasCoordinator: hasCoordinator ?? this.hasCoordinator,
+      coordinatorName: coordinatorName ?? this.coordinatorName,
+      coordinatorPhone: coordinatorPhone ?? this.coordinatorPhone,
+      additionalNotes: additionalNotes ?? this.additionalNotes,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'service_id': serviceId,

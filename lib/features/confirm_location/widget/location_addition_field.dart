@@ -6,12 +6,21 @@ import '../../../core/themes/style_manager.dart';
 
 class LocationAdditionField extends StatelessWidget {
   final String hintText;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
 
-  const LocationAdditionField({super.key, required this.hintText});
+  const LocationAdditionField({
+    super.key,
+    required this.hintText,
+    this.controller,
+    this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: controller,
+      onChanged: onChanged,
       cursorColor: ColorManager.white,
       scrollPadding: EdgeInsets.zero,
       style: StyleManager.hintText,

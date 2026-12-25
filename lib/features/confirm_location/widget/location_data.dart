@@ -4,7 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soor_app/core/themes/color_manager.dart';
 
 class LocationData extends StatelessWidget {
-  const LocationData({super.key});
+  final String? city;
+  final String? region;
+
+  const LocationData({super.key, this.city, this.region});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +37,10 @@ class LocationData extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  "Riyadh, Saudi Arabia".tr(),
+                  [city, region]
+                      .where((value) => value != null && value.isNotEmpty)
+                      .join(', ')
+                      .tr(),
                   style: TextStyle(
                     color: ColorManager.white,
                     fontSize: 16.sp,

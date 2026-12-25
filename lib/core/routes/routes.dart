@@ -164,29 +164,39 @@ class AppRouter {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: RoutesName.services,
-                builder: (context, state) => BlocProvider(
-                  create: (_) => getIt<ServicesCubit>()..getAllServices(),
-                  child: const ServicesPage(),
-                ),
+              ShellRoute(
+                builder: (context, state, child) {
+                  return BlocProvider(
+                    create: (_) => getIt<BookingCubit>(),
+                    child: child,
+                  );
+                },
                 routes: [
                   GoRoute(
-                    path: 'orderDetails',
-                    builder: (context, state) => const OrderDetailsPage(),
-                  ),
-                  GoRoute(
-                    path: 'orderReview',
-                    builder: (context, state) => const OrderReviewPage(),
-                  ),
-                  GoRoute(
-                    path: 'location',
-                    builder: (context, state) => const ChooseLocationPage(),
-                  ),
-
-                  GoRoute(
-                    path: 'confirmLocation',
-                    builder: (context, state) => const ConfirmLocationPage(),
+                    path: RoutesName.services,
+                    builder: (context, state) => BlocProvider(
+                      create: (_) => getIt<ServicesCubit>()..getAllServices(),
+                      child: const ServicesPage(),
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'orderDetails',
+                        builder: (context, state) => const OrderDetailsPage(),
+                      ),
+                      GoRoute(
+                        path: 'orderReview',
+                        builder: (context, state) => const OrderReviewPage(),
+                      ),
+                      GoRoute(
+                        path: 'location',
+                        builder: (context, state) => const ChooseLocationPage(),
+                      ),
+                      GoRoute(
+                        path: 'confirmLocation',
+                        builder: (context, state) =>
+                            const ConfirmLocationPage(),
+                      ),
+                    ],
                   ),
                 ],
               ),

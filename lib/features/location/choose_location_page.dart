@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soor_app/core/routes/routes_name.dart';
 import 'package:soor_app/core/themes/color_manager.dart';
+import 'package:soor_app/features/booking/presentation/view_model/booking_cubit.dart';
 import 'package:soor_app/features/location/widget/bottom_container.dart';
 import 'package:soor_app/features/location/widget/current_location_button.dart';
 import 'package:soor_app/features/location/widget/location_tooltip.dart';
@@ -45,6 +47,17 @@ class ChooseLocationPage extends StatelessWidget {
       ),
       bottomNavigationBar: BottomContainer(
         onConfirm: () {
+          context.read<BookingCubit>().updateBookingData(
+            lat: '24.7136',
+            long: '46.6753',
+            areaName: 'Al Olaya',
+            buildingName: 'Tower 1',
+            floor: '5',
+            addressDetails: 'Near the main entrance',
+            city: 'Riyadh',
+            region: 'Saudi Arabia',
+            street: 'King Fahd Road',
+          );
           context.push(RoutesName.confirmLocation);
         },
       ),

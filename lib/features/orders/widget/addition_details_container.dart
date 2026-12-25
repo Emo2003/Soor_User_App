@@ -7,7 +7,22 @@ import '../../../core/themes/color_manager.dart';
 import '../../../core/themes/style_manager.dart';
 
 class AdditionDetailsContainer extends StatefulWidget {
-  const AdditionDetailsContainer({super.key});
+  final String initialDressType;
+  final String initialLanguage;
+  final String initialCoordinator;
+  final ValueChanged<String>? onDressTypeChanged;
+  final ValueChanged<String>? onLanguageChanged;
+  final ValueChanged<String>? onCoordinatorChanged;
+
+  const AdditionDetailsContainer({
+    super.key,
+    this.initialDressType = '',
+    this.initialLanguage = '',
+    this.initialCoordinator = '',
+    this.onDressTypeChanged,
+    this.onLanguageChanged,
+    this.onCoordinatorChanged,
+  });
 
   @override
   State<AdditionDetailsContainer> createState() =>
@@ -18,6 +33,27 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
   String? selectedDressCode;
   String? selectedLanguageCode;
   String? selectedCoordinate;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedDressCode = switch (widget.initialDressType.toLowerCase()) {
+      'formal' => 'formal',
+      'full suit' || 'full_suit' => 'full_suit',
+      'casual' => 'casual',
+      _ => null,
+    };
+    selectedLanguageCode = switch (widget.initialLanguage.toLowerCase()) {
+      'ar' || 'arabic' => 'arabic',
+      'en' || 'english' => 'english',
+      _ => null,
+    };
+    selectedCoordinate = switch (widget.initialCoordinator) {
+      '1' || 'yes' => 'yes',
+      '0' || 'no' => 'no',
+      _ => null,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +83,7 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
                     setState(() {
                       selectedDressCode = 'formal';
                     });
+                    widget.onDressTypeChanged?.call('Formal');
                   },
                 ),
               ),
@@ -58,6 +95,7 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
                     setState(() {
                       selectedDressCode = 'full_suit';
                     });
+                    widget.onDressTypeChanged?.call('Full Suit');
                   },
                 ),
               ),
@@ -69,6 +107,7 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
                     setState(() {
                       selectedDressCode = 'casual';
                     });
+                    widget.onDressTypeChanged?.call('Casual');
                   },
                 ),
               ),
@@ -89,6 +128,7 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
                     setState(() {
                       selectedLanguageCode = 'arabic';
                     });
+                    widget.onLanguageChanged?.call('ar');
                   },
                 ),
               ),
@@ -100,6 +140,7 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
                     setState(() {
                       selectedLanguageCode = 'english';
                     });
+                    widget.onLanguageChanged?.call('en');
                   },
                 ),
               ),
@@ -120,6 +161,7 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
                     setState(() {
                       selectedCoordinate = 'yes';
                     });
+                    widget.onCoordinatorChanged?.call('yes');
                   },
                 ),
               ),
@@ -131,6 +173,7 @@ class _AdditionDetailsContainerState extends State<AdditionDetailsContainer> {
                     setState(() {
                       selectedCoordinate = 'no';
                     });
+                    widget.onCoordinatorChanged?.call('no');
                   },
                 ),
               ),

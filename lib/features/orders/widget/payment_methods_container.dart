@@ -7,7 +7,14 @@ import 'package:soor_app/core/themes/style_manager.dart';
 import '../../../core/themes/color_manager.dart';
 
 class PaymentMethodsContainer extends StatefulWidget {
-  const PaymentMethodsContainer({super.key});
+  final String initialMethod;
+  final ValueChanged<String>? onMethodChanged;
+
+  const PaymentMethodsContainer({
+    super.key,
+    this.initialMethod = '',
+    this.onMethodChanged,
+  });
 
   @override
   State<PaymentMethodsContainer> createState() =>
@@ -15,7 +22,24 @@ class PaymentMethodsContainer extends StatefulWidget {
 }
 
 class _PaymentMethodsContainerState extends State<PaymentMethodsContainer> {
-  int selectedIndex = 0;
+  late int selectedIndex;
+
+  static const paymentMethods = ['Visa', 'Apple Pay', 'Mada Card'];
+
+  @override
+  void initState() {
+    super.initState();
+    selectedIndex = paymentMethods.indexOf(widget.initialMethod);
+    if (selectedIndex < 0) selectedIndex = 0;
+    if (widget.initialMethod.isEmpty) {
+      widget.onMethodChanged?.call('online');
+    }
+  }
+
+  void _selectMethod(int index) {
+    setState(() => selectedIndex = index);
+    widget.onMethodChanged?.call('online');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,21 +63,21 @@ class _PaymentMethodsContainerState extends State<PaymentMethodsContainer> {
             title: "Visa",
             imagePath: AssetsManager.visa,
             isSelected: selectedIndex == 0,
-            onTap: () => setState(() => selectedIndex = 0),
+            onTap: () => _selectMethod(0),
           ),
 
           ContainerMethodsPayment(
             title: "Apple Pay",
             imagePath: AssetsManager.apple,
             isSelected: selectedIndex == 1,
-            onTap: () => setState(() => selectedIndex = 1),
+            onTap: () => _selectMethod(1),
           ),
 
           ContainerMethodsPayment(
             title: "Mada Card",
             imagePath: AssetsManager.medaCard,
             isSelected: selectedIndex == 2,
-            onTap: () => setState(() => selectedIndex = 2),
+            onTap: () => _selectMethod(2),
           ),
         ],
       ),

@@ -19,6 +19,20 @@ class BookingFailure extends BookingState {
   BookingFailure({required this.errorMessage});
 }
 
+class BookingSubmissionLoading extends BookingState {}
+
+class BookingSubmissionSuccess extends BookingState {
+  final BookingEntity? bookingData;
+
+  BookingSubmissionSuccess({required this.bookingData});
+}
+
+class BookingSubmissionFailure extends BookingState {
+  final String errorMessage;
+
+  BookingSubmissionFailure({required this.errorMessage});
+}
+
 class AddRatingLoading extends BookingState {}
 
 class AddRatingSuccess extends BookingState {

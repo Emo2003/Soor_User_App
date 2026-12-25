@@ -9,8 +9,52 @@ import 'package:soor_app/features/orders/widget/time_widgets/choose_time_bottom_
 import '../../../core/themes/color_manager.dart';
 import 'custom_calender.dart';
 
+String formatBookingStartDateTime(DateTime date, String time) {
+  final match = RegExp(
+    r'^(\d{1,2})(?::(\d{2}))?\s*:?\s*(AM|PM|ص|م)?$',
+    caseSensitive: false,
+  ).firstMatch(time.trim());
+
+  if (match == null) {
+    throw FormatException('Invalid booking time', time);
+  }
+
+  var hour = int.parse(match.group(1)!);
+  final minute = int.parse(match.group(2) ?? '0');
+  final period = match.group(3)?.toLowerCase();
+
+  if (minute > 59) {
+    throw FormatException('Invalid booking time', time);
+  }
+
+  if (period != null) {
+    if (hour < 1 || hour > 12) {
+      throw FormatException('Invalid booking time', time);
+    }
+    hour %= 12;
+    if (period == 'pm' || period == 'م') hour += 12;
+  } else if (hour > 23) {
+    throw FormatException('Invalid booking time', time);
+  }
+
+  final year = date.year.toString().padLeft(4, '0');
+  final month = date.month.toString().padLeft(2, '0');
+  final day = date.day.toString().padLeft(2, '0');
+  final formattedHour = hour.toString().padLeft(2, '0');
+  final formattedMinute = minute.toString().padLeft(2, '0');
+
+  return '$year-$month-$day $formattedHour:$formattedMinute:00';
+}
+
 class OrderDetailsContainer extends StatefulWidget {
-  const OrderDetailsContainer({super.key});
+  final String initialValue;
+  final ValueChanged<String>? onDateTimeChanged;
+
+  const OrderDetailsContainer({
+    super.key,
+    this.initialValue = '',
+    this.onDateTimeChanged,
+  });
 
   @override
   State<OrderDetailsContainer> createState() => _OrderDetailsContainerState();
@@ -24,7 +68,7 @@ class _OrderDetailsContainerState extends State<OrderDetailsContainer> {
   @override
   void initState() {
     super.initState();
-    controller = TextEditingController();
+    controller = TextEditingController(text: widget.initialValue);
   }
 
   @override
@@ -44,7 +88,7 @@ class _OrderDetailsContainerState extends State<OrderDetailsContainer> {
       },
     );
 
-    if (date == null) return;
+    if (date == null || !mounted) return;
 
     setState(() {
       selectedDate = date;
@@ -64,15 +108,17 @@ class _OrderDetailsContainerState extends State<OrderDetailsContainer> {
       },
     );
 
+    if (!mounted) return;
+    if (time == null) return;
+
     setState(() {
       selectedTime = time;
-
       controller.text =
           '${date.day.toString().padLeft(2, '0')} - '
           '${date.month.toString().padLeft(2, '0')} - '
-          '${date.year}'
-          '${time != null ? '  |  $time' : ''}';
+          '${date.year}  |  $time';
     });
+    widget.onDateTimeChanged?.call(formatBookingStartDateTime(date, time));
   }
 
   @override

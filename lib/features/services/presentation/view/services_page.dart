@@ -9,6 +9,7 @@ import 'package:soor_app/core/widgets/custom_layout_app_bar.dart';
 import 'package:soor_app/features/services/presentation/view/widget/service_order_container.dart';
 import 'package:soor_app/features/services/presentation/view_model/services_cubit.dart';
 import 'package:soor_app/features/services/presentation/view_model/services_state.dart';
+import 'package:soor_app/features/booking/presentation/view_model/booking_cubit.dart';
 
 import '../../../../core/routes/routes_name.dart';
 
@@ -47,6 +48,9 @@ class ServicesPage extends StatelessWidget {
                   iconPath: AssetsManager.singleUser,
                   isEvents: service.serviceName == "Events",
                   onPressed: () {
+                    context.read<BookingCubit>().startNewBooking(
+                      serviceId: service.id?.toString(),
+                    );
                     context.push(RoutesName.location);
                   },
                 );
