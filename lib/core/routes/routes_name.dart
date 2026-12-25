@@ -18,8 +18,8 @@ class RoutesName {
   static const String confirmLocation = '/services/confirmLocation';
 
   static const String chats = '/chats';
-  static const String chat = '/chat';
-  static const String call = '/call';
+  static const String chat = '/chats/chat';
+  static const String call = 'chats/chat/call';
 
   static const String orderDetails = '/services/orderDetails';
   static const String orderReview = '/services/orderReview';

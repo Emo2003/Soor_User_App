@@ -13,4 +13,12 @@ class Constant {
   static final String booking = '/bookings';
   static final String addRating = '/rate-guard';
   static final String getRating = '/rating-criteria';
+  static final String chatRooms = '/chat/rooms';
+  static final String startChat = '/chat/rooms/start';
+  static final String unreadChat = '/chat/unread-count';
+  static final String notification = '/notifications';
+  static final String unreadNotification = '/notifications/unread-count';
+  static final String markNotification = '/notifications/mark-read';
+  static final String deleteNotification = '/notifications/delete';
+
 }
